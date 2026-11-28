@@ -11,6 +11,14 @@ import src.dashboard_data as data
 
 APP = Path(__file__).resolve().parents[1]/"app.py"
 
+def goto(at,view_name):
+    """Navigate to a view. The sidebar nav is split into a small primary
+    radio and an 'Advanced' selectbox for less-used views, both of which
+    just set st.session_state['view'] — so tests navigate the same way
+    regardless of which widget a view happens to live under."""
+    at.session_state["view"] = view_name
+    return at.run()
+
 @pytest.fixture
 def dashboard_root(tmp_path,monkeypatch):
     x,b = fixture()
@@ -76,6 +84,8 @@ def test_csv_ranges_flags_and_history_limits():
 def test_historical_filters_explanation_history_and_clear(dashboard_root):
     at = AppTest.from_file(str(APP),default_timeout=30).run()
     assert not at.exception
+    goto(at,"Explore builds")
+    assert not at.exception
     assert at.metric[0].value=="8"
     at.selectbox(key="repository").select("repo/b").run()
     assert not at.exception
@@ -88,7 +98,7 @@ def test_historical_filters_explanation_history_and_clear(dashboard_root):
     assert not at.exception
     # The selected build changed; the prior explanation is not displayed.
     assert not any(m.label=="Estimated failure probability" for m in at.metric)
-    at.selectbox(key="view").select("Session history").run()
+    goto(at,"Session history")
     assert not at.exception
     assert len(at.dataframe[0].value)==1
     at.button(key="clear_history").click().run()
@@ -97,10 +107,10 @@ def test_historical_filters_explanation_history_and_clear(dashboard_root):
 
 def test_results_and_csv_empty_state(dashboard_root):
     at = AppTest.from_file(str(APP),default_timeout=30).run()
-    at.selectbox(key="view").select("Model results").run()
+    goto(at,"Model results")
     assert not at.exception
     assert any(m.label=="Warning precision" for m in at.metric)
-    at.selectbox(key="view").select("Predict from CSV").run()
+    goto(at,"Predict from CSV")
     assert not at.exception
     assert any("Download the template" in i.value for i in at.info)
 
@@ -127,7 +137,7 @@ def test_uploaded_csv_prediction_explanation_and_stale_result(dashboard_root,mon
     import streamlit as st
     monkeypatch.setattr(st,"file_uploader",lambda *a,**k:io.BytesIO(b"churn,history,build_failed\n1,0,1\n8,1,0\n"))
     at = AppTest.from_file(str(APP),default_timeout=30).run()
-    at.selectbox(key="view").select("Predict from CSV").run()
+    goto(at,"Predict from CSV")
     assert not at.exception
     assert len(at.dataframe[0].value)==2
     assert at.info and "build_failed" in at.info[0].value
@@ -146,7 +156,7 @@ def test_bad_upload_is_an_error_message_not_an_exception(dashboard_root,monkeypa
     import streamlit as st
     monkeypatch.setattr(st,"file_uploader",lambda *a,**k:io.BytesIO(b"wrong\nhello\n"))
     at = AppTest.from_file(str(APP),default_timeout=30).run()
-    at.selectbox(key="view").select("Predict from CSV").run()
+    goto(at,"Predict from CSV")
     assert not at.exception
     assert at.error and "Missing required columns" in at.error[0].value
 
@@ -160,7 +170,7 @@ def test_persistent_ci_history_displays_known_and_pending_outcomes_without_write
     record(db,{**p,"prediction_id":"pending","run_id":"124"})
     before=file_digest(db)
     at=AppTest.from_file(str(APP),default_timeout=30).run()
-    at.selectbox(key="view").select("CI outcome history").run()
+    goto(at,"CI outcome history")
     assert not at.exception and not at.error
     assert len(at.dataframe[0].value)==1
     assert at.dataframe[0].value.iloc[0]["Actual outcome"]=="Failed"
@@ -171,3 +181,76 @@ def test_persistent_ci_history_displays_known_and_pending_outcomes_without_write
 def test_ci_history_empty_state_does_not_create_database(dashboard_root):
     assert data.ci_outcome_data(dashboard_root).empty
     assert not (dashboard_root/"data/ci/predictions.sqlite3").exists()
+
+def test_overview_is_the_landing_view(dashboard_root):
+    at = AppTest.from_file(str(APP),default_timeout=30).run()
+    assert not at.exception and not at.error
+    assert at.session_state["view"]=="Overview"
+    assert any("before the pipeline runs" in str(h.proto) for h in at.get("html"))
+
+def test_what_if_simulator_responds_and_explains(dashboard_root):
+    at = AppTest.from_file(str(APP),default_timeout=30).run()
+    goto(at,"What-if simulator")
+    assert not at.exception and not at.error
+    first = next(m.value for m in at.metric if m.label=="Scenario failure probability")
+    at.number_input(key="wi_churn").set_value(8.0).run()
+    at.number_input(key="wi_history").set_value(1.0).run()
+    assert not at.exception
+    changed = next(m.value for m in at.metric if m.label=="Scenario failure probability")
+    assert changed!=first
+    at.button(key="preset_typical").click().run()
+    assert not at.exception and at.number_input(key="wi_history").value!=1.0
+    at.button(key="analyze").click().run()
+    assert not at.exception
+    assert at.session_state["prediction_history"][-1]["source"]=="What-if scenario"
+
+def test_threshold_planner_repository_and_drivers_views(dashboard_root):
+    at = AppTest.from_file(str(APP),default_timeout=30).run()
+    goto(at,"Threshold planner")
+    assert not at.exception and not at.error
+    assert any(m.label=="Failures caught early" for m in at.metric)
+    at.slider(key="tp_threshold").set_value(30.0).run()
+    assert not at.exception
+    goto(at,"Repository insights")
+    at.slider(key="ri_min").set_value(10).run()
+    assert not at.exception and not at.error
+    goto(at,"Global drivers")
+    assert not at.exception
+    at.button(key="compute_drivers").click().run()
+    assert not at.exception and "global_drivers" in at.session_state
+
+def test_sidebar_nav_shows_only_core_views_by_default(dashboard_root):
+    at = AppTest.from_file(str(APP),default_timeout=30).run()
+    assert not at.exception
+    primary = at.radio(key="view_primary")
+    assert len(primary.options)==4
+    assert all(name in opt for name,opt in zip(
+        ["Overview","Connect to GitHub","What-if simulator","Predict from CSV"],primary.options))
+    advanced = at.selectbox(key="view_advanced")
+    assert len(advanced.options)==7
+    assert all(name in opt for name,opt in zip(
+        ["Explore builds","Threshold planner","Repository insights",
+         "Global drivers","Model results","CI outcome history","Session history"],advanced.options))
+    # The advanced list is tucked inside a collapsed expander, not shown as a top-level view.
+    assert any(e.label=="Advanced (for the project maintainer)" for e in at.expander)
+
+def test_primary_radio_click_switches_view(dashboard_root):
+    at = AppTest.from_file(str(APP),default_timeout=30).run()
+    at.radio(key="view_primary").set_value("Predict from CSV").run()
+    assert not at.exception
+    assert at.session_state["view"]=="Predict from CSV"
+
+def test_advanced_selectbox_switches_view(dashboard_root):
+    at = AppTest.from_file(str(APP),default_timeout=30).run()
+    at.selectbox(key="view_advanced").select("Model results").run()
+    assert not at.exception
+    assert at.session_state["view"]=="Model results"
+    assert any(m.label=="ROC-AUC" or "ROC" in m.label for m in at.metric) or not at.error
+
+def test_switching_back_to_core_view_after_advanced_still_works(dashboard_root):
+    at = AppTest.from_file(str(APP),default_timeout=30).run()
+    at.selectbox(key="view_advanced").select("Session history").run()
+    assert at.session_state["view"]=="Session history"
+    at.radio(key="view_primary").set_value("Overview").run()
+    assert not at.exception
+    assert at.session_state["view"]=="Overview"

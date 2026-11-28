@@ -1,0 +1,16 @@
+# Same as requirements-tested.txt, but pandas 2.3.3 (2.3.2 has no Python 3.14 wheels).
+# Verified: all tests pass and validation predictions are identical.
+# This is a tested dependency snapshot, not a fully transitive lock.
+numpy==2.3.2
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.16.1
+xgboost==3.4.1
+joblib==1.5.2
+pyarrow==25.0.1
+shap==0.54.1
+slicer==0.0.8
+streamlit==1.63.0
+altair==6.2.2
+pytest==8.4.2
+PyYAML==6.0.3

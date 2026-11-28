@@ -8,7 +8,7 @@ available before a build starts.
 On this PC, double-click `Start dashboard.cmd` in the project folder. It opens
 the local app at http://127.0.0.1:8501. Keep its window open while using the app;
 press Ctrl+C in that window to stop it. No Docker or cloud account is needed.
-See docs/DASHBOARD.md for the five views, input template and troubleshooting.
+See docs/DASHBOARD.md for the ten views, input template and troubleshooting.
 
 ## Project scope (frozen)
 
@@ -119,3 +119,14 @@ original test evaluation remain frozen; reported accuracy limitations still appl
 Run `.\.venv\Scripts\python.exe -m src.final_audit` for integrity checks.
 `src.verify_ci` writes CI_LOCAL_VERIFICATION.json and preserves hosted evidence.
 
+
+## v1.1 — analysis and dashboard upgrade
+
+The dashboard now uses one house palette (white, deep forest, black) with bundled
+offline fonts. It adds five views: Overview, What-if simulator, Threshold planner,
+Repository insights and Global drivers. All new analysis uses validation data only;
+the frozen model and test result are unchanged. 64 tests pass.
+
+- Full analysis, deck-vs-code gaps and next steps: [docs/ANALYSIS_AND_IMPROVEMENTS.md](docs/ANALYSIS_AND_IMPROVEMENTS.md)
+- Refresh the cached insight summary after any model change:
+  `.\.venv\Scripts\python.exe -m src.insights`

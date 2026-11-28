@@ -2,6 +2,78 @@
 address = "127.0.0.1"
 headless = true
 maxUploadSize = 5
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
+
+# House palette: white, deep forest, black. Every accent is a shade of forest
+# green or black so alerts, charts and widgets stay inside the palette.
+[theme]
+base = "light"
+primaryColor = "#0E3B2C"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F7F4"
+textColor = "#0B0B0B"
+linkColor = "#1B5640"
+borderColor = "#D3DED7"
+dataframeBorderColor = "#E1E9E4"
+dataframeHeaderBackgroundColor = "#F3F7F4"
+showWidgetBorder = true
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+font = "Inter, sans-serif"
+headingFont = "Space Grotesk, sans-serif"
+codeFont = "JetBrains Mono, monospace"
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+metricValueFontWeight = 700
+codeBackgroundColor = "#F3F7F4"
+chartCategoricalColors = ["#0E3B2C", "#0B0B0B", "#3E7A5E", "#8FB8A2", "#555555", "#C9DBD0"]
+chartSequentialColors = ["#F3F7F4", "#DCE9E1", "#C1D8CA", "#9FC2AE", "#78A88D", "#528D6E", "#357253", "#1F5940", "#123F2E", "#0B0B0B"]
+# Status colours mapped into the palette (st.success / st.info / st.warning / st.error).
+greenColor = "#1B5640"
+greenBackgroundColor = "#E4EEE8"
+greenTextColor = "#0E3B2C"
+blueColor = "#3E7A5E"
+blueBackgroundColor = "#F3F7F4"
+blueTextColor = "#0E3B2C"
+yellowColor = "#0B0B0B"
+yellowBackgroundColor = "#F1F1EF"
+yellowTextColor = "#0B0B0B"
+orangeColor = "#0B0B0B"
+orangeBackgroundColor = "#F1F1EF"
+orangeTextColor = "#0B0B0B"
+redColor = "#0B0B0B"
+redBackgroundColor = "#EAEAEA"
+redTextColor = "#0B0B0B"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "Space Grotesk"
+url = "app/static/fonts/space-grotesk-latin-500-normal.woff2"
+weight = 500
+[[theme.fontFaces]]
+family = "Space Grotesk"
+url = "app/static/fonts/space-grotesk-latin-700-normal.woff2"
+weight = 700
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-400-normal.woff2"
+weight = 400
+
+[theme.sidebar]
+backgroundColor = "#0E3B2C"
+secondaryBackgroundColor = "#174A37"
+textColor = "#FFFFFF"
+primaryColor = "#FFFFFF"
+borderColor = "#2A5C48"

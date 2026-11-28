@@ -19,6 +19,22 @@ Streamlit 1.63.0 is installed on this PC. Newer dashboard APIs require >=1.57.
 
 ## Views
 
+New in v1.1 (validation data only, frozen model unchanged):
+
+- Overview: headline lift between risk bands, failure rate per band, where failures land
+  and a five-step explanation of how a prediction is made. This is the landing view.
+- What-if simulator: edit commit size, timing, project and author history and watch the
+  probability and risk meter update. Presets load a typical, the riskiest or the safest
+  validation build. A sensitivity curve varies one signal; Analyze gives full SHAP.
+- Threshold planner: move a warning threshold to see alerts per 100 builds, recall,
+  precision, false alarms per catch, and weekly triage time for your build volume.
+- Repository insights: per-repository metrics, predicted-vs-observed scatter,
+  calibration chart and a weekday/hour failure heatmap.
+- Global drivers: mean |SHAP| share per signal. Loaded from
+  reports/insights_summary.json when its model hash matches; otherwise computed on demand.
+
+Existing views:
+
 - Explore builds: filter recorded validation builds by repository/risk, inspect
   the newest 200 matches, analyze a selected build, and download filtered predictions.
 - Predict from CSV: download the feature template, upload up to 500 rows / 5 MB,
@@ -96,3 +112,9 @@ dashboard itself does not fetch or schedule live runs; its prediction inputs are
 historical validation rows and feature CSVs. Import completed outcome artifacts
 to update persistent CI history. Model-score limits still apply; this is a
 research dashboard.
+
+## Look and feel
+
+Theme: `.streamlit/config.toml` (white, deep forest #0E3B2C, black; every status colour
+is mapped into the palette). Fonts are bundled in `static/fonts` (SIL OFL), so no
+internet is needed. Chart colours and CSS live in `src/ui.py`.

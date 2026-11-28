@@ -1,0 +1,575 @@
+{
+  "scope": "validation partition only; frozen model and test evaluation unchanged",
+  "model_sha256": "b8a6c8fc27d67154a8b9d7e58990061ef9c62e8be081fd934d25a68b3c319330",
+  "headline": {
+    "builds": 20409,
+    "failures": 1024,
+    "failure_rate": 0.0501739428683424,
+    "high_share": 0.10220980939781468,
+    "failures_in_high": 0.3818359375,
+    "failures_missed_in_low": 0.099609375,
+    "high_failure_rate": 0.18744007670182167,
+    "low_failure_rate": 0.012689723811893506,
+    "lift_high_vs_low": 14.771013103227869,
+    "repositories": 31
+  },
+  "bands": [
+    {
+      "Risk band": "LOW",
+      "Builds": 8038,
+      "Share of builds": 0.39384585232005487,
+      "Observed failure rate": 0.012689723811893506,
+      "Share of all failures": 0.099609375
+    },
+    {
+      "Risk band": "MEDIUM",
+      "Builds": 10285,
+      "Share of builds": 0.5039443382821305,
+      "Observed failure rate": 0.05162858531842489,
+      "Share of all failures": 0.5185546875
+    },
+    {
+      "Risk band": "HIGH",
+      "Builds": 2086,
+      "Share of builds": 0.10220980939781468,
+      "Observed failure rate": 0.18744007670182167,
+      "Share of all failures": 0.3818359375
+    }
+  ],
+  "calibration": [
+    {
+      "bin": 1,
+      "predicted": 0.008000762447249012,
+      "observed": 0.005879470847623714,
+      "builds": 2041
+    },
+    {
+      "bin": 2,
+      "predicted": 0.014798671934874833,
+      "observed": 0.005879470847623714,
+      "builds": 2041
+    },
+    {
+      "bin": 3,
+      "predicted": 0.019455330321149267,
+      "observed": 0.018128368446839783,
+      "builds": 2041
+    },
+    {
+      "bin": 4,
+      "predicted": 0.023641301287798653,
+      "observed": 0.02253797158255757,
+      "builds": 2041
+    },
+    {
+      "bin": 5,
+      "predicted": 0.02854168011467056,
+      "observed": 0.0240078392944635,
+      "builds": 2041
+    },
+    {
+      "bin": 6,
+      "predicted": 0.0369721704449532,
+      "observed": 0.03823529411764706,
+      "builds": 2040
+    },
+    {
+      "bin": 7,
+      "predicted": 0.05075608505089577,
+      "observed": 0.04556589906908378,
+      "builds": 2041
+    },
+    {
+      "bin": 8,
+      "predicted": 0.07289687680118787,
+      "observed": 0.06222439980401764,
+      "builds": 2041
+    },
+    {
+      "bin": 9,
+      "predicted": 0.10877446358768895,
+      "observed": 0.0926016658500735,
+      "builds": 2041
+    },
+    {
+      "bin": 10,
+      "predicted": 0.20480911177688002,
+      "observed": 0.1866731994120529,
+      "builds": 2041
+    }
+  ],
+  "repositories": [
+    {
+      "Repository": "elastic/elasticsearch",
+      "Builds": 3752,
+      "Observed failure rate": 0.04317697228144989,
+      "Mean predicted risk": 0.042175396792292374,
+      "High-risk share": 0.05063965884861407,
+      "Failures caught (HIGH)": 0.18518518518518517,
+      "ROC-AUC": 0.7791180920939509,
+      "Average precision": 0.14329221889785537,
+      "Enough data": true
+    },
+    {
+      "Repository": "flutter/flutter",
+      "Builds": 2791,
+      "Observed failure rate": 0.02257255463991401,
+      "Mean predicted risk": 0.02929419063196285,
+      "High-risk share": 0.02723038337513436,
+      "Failures caught (HIGH)": 0.2857142857142857,
+      "ROC-AUC": 0.843239421868454,
+      "Average precision": 0.20431126162251517,
+      "Enough data": true
+    },
+    {
+      "Repository": "curl/curl",
+      "Builds": 1958,
+      "Observed failure rate": 0.033707865168539325,
+      "Mean predicted risk": 0.03759352062120705,
+      "High-risk share": 0.0015321756894790602,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.5634049266448843,
+      "Average precision": 0.04880504603497106,
+      "Enough data": true
+    },
+    {
+      "Repository": "tensorflow/tensorflow",
+      "Builds": 1748,
+      "Observed failure rate": 0.044050343249427915,
+      "Mean predicted risk": 0.04814221220496797,
+      "High-risk share": 0.011441647597254004,
+      "Failures caught (HIGH)": 0.012987012987012988,
+      "ROC-AUC": 0.5046476563532218,
+      "Average precision": 0.04701203469232999,
+      "Enough data": true
+    },
+    {
+      "Repository": "numpy/numpy",
+      "Builds": 1568,
+      "Observed failure rate": 0.0031887755102040817,
+      "Mean predicted risk": 0.02607117723222028,
+      "High-risk share": 0.0006377551020408163,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.5211772232885477,
+      "Average precision": 0.005859666775915771,
+      "Enough data": true
+    },
+    {
+      "Repository": "duckdb/duckdb",
+      "Builds": 1256,
+      "Observed failure rate": 0.10987261146496816,
+      "Mean predicted risk": 0.14994443257856907,
+      "High-risk share": 0.4968152866242038,
+      "Failures caught (HIGH)": 0.6376811594202898,
+      "ROC-AUC": 0.6222874698607763,
+      "Average precision": 0.2371063073212841,
+      "Enough data": true
+    },
+    {
+      "Repository": "python/cpython",
+      "Builds": 1148,
+      "Observed failure rate": 0.024390243902439025,
+      "Mean predicted risk": 0.02967756075109936,
+      "High-risk share": 0.0,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.49242665816326536,
+      "Average precision": 0.025467274336738052,
+      "Enough data": true
+    },
+    {
+      "Repository": "scikit-learn/scikit-learn",
+      "Builds": 1097,
+      "Observed failure rate": 0.0054694621695533276,
+      "Mean predicted risk": 0.013295691810550991,
+      "High-risk share": 0.0,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.7056981362664223,
+      "Average precision": 0.025949994447187468,
+      "Enough data": true
+    },
+    {
+      "Repository": "systemd/systemd",
+      "Builds": 990,
+      "Observed failure rate": 0.0707070707070707,
+      "Mean predicted risk": 0.06135764999233006,
+      "High-risk share": 0.01919191919191919,
+      "Failures caught (HIGH)": 0.02857142857142857,
+      "ROC-AUC": 0.5273291925465838,
+      "Average precision": 0.07817415531860289,
+      "Enough data": true
+    },
+    {
+      "Repository": "home-assistant/core",
+      "Builds": 876,
+      "Observed failure rate": 0.05821917808219178,
+      "Mean predicted risk": 0.056777896168266236,
+      "High-risk share": 0.04794520547945205,
+      "Failures caught (HIGH)": 0.1568627450980392,
+      "ROC-AUC": 0.6550445632798574,
+      "Average precision": 0.10787846371439716,
+      "Enough data": true
+    },
+    {
+      "Repository": "facebook/react",
+      "Builds": 688,
+      "Observed failure rate": 0.10610465116279069,
+      "Mean predicted risk": 0.13921600580455776,
+      "High-risk share": 0.313953488372093,
+      "Failures caught (HIGH)": 0.7534246575342466,
+      "ROC-AUC": 0.7867357166722353,
+      "Average precision": 0.505178363057035,
+      "Enough data": true
+    },
+    {
+      "Repository": "strapi/strapi",
+      "Builds": 390,
+      "Observed failure rate": 0.20512820512820512,
+      "Mean predicted risk": 0.15293180529343386,
+      "High-risk share": 0.6564102564102564,
+      "Failures caught (HIGH)": 0.85,
+      "ROC-AUC": 0.6636088709677419,
+      "Average precision": 0.3247748343105138,
+      "Enough data": true
+    },
+    {
+      "Repository": "rust-lang/rust",
+      "Builds": 359,
+      "Observed failure rate": 0.016713091922005572,
+      "Mean predicted risk": 0.031271629714047344,
+      "High-risk share": 0.013927576601671309,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.7802171860245515,
+      "Average precision": 0.05569914476274865,
+      "Enough data": true
+    },
+    {
+      "Repository": "docker/cli",
+      "Builds": 356,
+      "Observed failure rate": 0.03651685393258427,
+      "Mean predicted risk": 0.07639334920354425,
+      "High-risk share": 0.06741573033707865,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.33471630410405917,
+      "Average precision": 0.031923400168502925,
+      "Enough data": true
+    },
+    {
+      "Repository": "prometheus/prometheus",
+      "Builds": 342,
+      "Observed failure rate": 0.15204678362573099,
+      "Mean predicted risk": 0.13705407363772015,
+      "High-risk share": 0.45321637426900585,
+      "Failures caught (HIGH)": 0.5384615384615384,
+      "ROC-AUC": 0.560842175066313,
+      "Average precision": 0.1961477956938225,
+      "Enough data": true
+    },
+    {
+      "Repository": "microsoft/vscode",
+      "Builds": 334,
+      "Observed failure rate": 0.18263473053892215,
+      "Mean predicted risk": 0.19729236696043448,
+      "High-risk share": 0.9101796407185628,
+      "Failures caught (HIGH)": 0.5737704918032787,
+      "ROC-AUC": 0.16930883324325943,
+      "Average precision": 0.10969348622241228,
+      "Enough data": true
+    },
+    {
+      "Repository": "helm/helm",
+      "Builds": 183,
+      "Observed failure rate": 0.03825136612021858,
+      "Mean predicted risk": 0.029164168580364053,
+      "High-risk share": 0.02185792349726776,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.5665584415584415,
+      "Average precision": 0.05789404681852887,
+      "Enough data": true
+    },
+    {
+      "Repository": "hashicorp/terraform",
+      "Builds": 121,
+      "Observed failure rate": 0.008264462809917356,
+      "Mean predicted risk": 0.024161909746131104,
+      "High-risk share": 0.0,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.9416666666666667,
+      "Average precision": 0.1111111111111111,
+      "Enough data": true
+    },
+    {
+      "Repository": "django/django",
+      "Builds": 101,
+      "Observed failure rate": 0.009900990099009901,
+      "Mean predicted risk": 0.022776467439973566,
+      "High-risk share": 0.0,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.19499999999999995,
+      "Average precision": 0.012195121951219513,
+      "Enough data": true
+    },
+    {
+      "Repository": "denoland/deno",
+      "Builds": 89,
+      "Observed failure rate": 0.4157303370786517,
+      "Mean predicted risk": 0.31738969352613366,
+      "High-risk share": 1.0,
+      "Failures caught (HIGH)": 1.0,
+      "ROC-AUC": 0.6273388773388774,
+      "Average precision": 0.5851560965036775,
+      "Enough data": true
+    },
+    {
+      "Repository": "actions/runner",
+      "Builds": 88,
+      "Observed failure rate": 0.022727272727272728,
+      "Mean predicted risk": 0.024672882441974135,
+      "High-risk share": 0.0,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.5,
+      "Average precision": 0.03282051282051282,
+      "Enough data": true
+    },
+    {
+      "Repository": "bitcoin/bitcoin",
+      "Builds": 64,
+      "Observed failure rate": 0.0,
+      "Mean predicted risk": 0.027690302728765902,
+      "High-risk share": 0.0,
+      "Failures caught (HIGH)": NaN,
+      "ROC-AUC": NaN,
+      "Average precision": NaN,
+      "Enough data": false
+    },
+    {
+      "Repository": "actions/setup-python",
+      "Builds": 39,
+      "Observed failure rate": 0.10256410256410256,
+      "Mean predicted risk": 0.13165514769360592,
+      "High-risk share": 0.46153846153846156,
+      "Failures caught (HIGH)": 0.75,
+      "ROC-AUC": 0.7142857142857143,
+      "Average precision": 0.3958333333333333,
+      "Enough data": true
+    },
+    {
+      "Repository": "pallets/flask",
+      "Builds": 23,
+      "Observed failure rate": 0.17391304347826086,
+      "Mean predicted risk": 0.12728871565711042,
+      "High-risk share": 0.43478260869565216,
+      "Failures caught (HIGH)": 0.5,
+      "ROC-AUC": 0.625,
+      "Average precision": 0.30198412698412697,
+      "Enough data": false
+    },
+    {
+      "Repository": "opencv/opencv",
+      "Builds": 20,
+      "Observed failure rate": 0.65,
+      "Mean predicted risk": 0.6408707030788271,
+      "High-risk share": 1.0,
+      "Failures caught (HIGH)": 1.0,
+      "ROC-AUC": 0.8351648351648351,
+      "Average precision": 0.9312401498636314,
+      "Enough data": false
+    },
+    {
+      "Repository": "tailwindlabs/tailwindcss",
+      "Builds": 9,
+      "Observed failure rate": 0.0,
+      "Mean predicted risk": 0.03436321355269964,
+      "High-risk share": 0.0,
+      "Failures caught (HIGH)": NaN,
+      "ROC-AUC": NaN,
+      "Average precision": NaN,
+      "Enough data": false
+    },
+    {
+      "Repository": "actions/cache",
+      "Builds": 6,
+      "Observed failure rate": 0.16666666666666666,
+      "Mean predicted risk": 0.1623306188631163,
+      "High-risk share": 0.8333333333333334,
+      "Failures caught (HIGH)": 0.0,
+      "ROC-AUC": 0.0,
+      "Average precision": 0.16666666666666666,
+      "Enough data": false
+    },
+    {
+      "Repository": "actions/setup-node",
+      "Builds": 6,
+      "Observed failure rate": 0.16666666666666666,
+      "Mean predicted risk": 0.1323416093377117,
+      "High-risk share": 0.3333333333333333,
+      "Failures caught (HIGH)": 1.0,
+      "ROC-AUC": 1.0,
+      "Average precision": 1.0,
+      "Enough data": false
+    },
+    {
+      "Repository": "golang/go",
+      "Builds": 3,
+      "Observed failure rate": 0.6666666666666666,
+      "Mean predicted risk": 0.6888053554091087,
+      "High-risk share": 1.0,
+      "Failures caught (HIGH)": 1.0,
+      "ROC-AUC": 0.0,
+      "Average precision": 0.5833333333333333,
+      "Enough data": false
+    },
+    {
+      "Repository": "actions/checkout",
+      "Builds": 2,
+      "Observed failure rate": 0.0,
+      "Mean predicted risk": 0.007540458336100385,
+      "High-risk share": 0.0,
+      "Failures caught (HIGH)": NaN,
+      "ROC-AUC": NaN,
+      "Average precision": NaN,
+      "Enough data": false
+    },
+    {
+      "Repository": "actions/upload-artifact",
+      "Builds": 2,
+      "Observed failure rate": 0.0,
+      "Mean predicted risk": 0.027891392898123944,
+      "High-risk share": 0.0,
+      "Failures caught (HIGH)": NaN,
+      "ROC-AUC": NaN,
+      "Average precision": NaN,
+      "Enough data": false
+    }
+  ],
+  "global_drivers": {
+    "rows": 150,
+    "all": [
+      {
+        "feature": "project_historical_failure_rate",
+        "mean_abs_effect": 0.016747235202383658,
+        "mean_effect": -0.007356811693771284,
+        "label": "Project failure rate (all history)",
+        "share": 0.21036803461673553
+      },
+      {
+        "feature": "author_historical_failure_rate",
+        "mean_abs_effect": 0.010426758602653732,
+        "mean_effect": -0.00298233421837848,
+        "label": "Author failure rate (all history)",
+        "share": 0.13097425862575857
+      },
+      {
+        "feature": "author_recent_failure_rate",
+        "mean_abs_effect": 0.00827535970707801,
+        "mean_effect": 0.0005989209056447081,
+        "label": "Author failure rate, last 10",
+        "share": 0.10394976462005769
+      },
+      {
+        "feature": "recent_10_build_failure_rate",
+        "mean_abs_effect": 0.008250048347768733,
+        "mean_effect": -0.0015610022252138874,
+        "label": "Failure rate, last 10 builds",
+        "share": 0.10363181954751145
+      },
+      {
+        "feature": "recent_5_build_failure_rate",
+        "mean_abs_effect": 0.006370136565156664,
+        "mean_effect": -0.0008252767263194836,
+        "label": "Failure rate, last 5 builds",
+        "share": 0.08001757264754217
+      },
+      {
+        "feature": "history_build_count",
+        "mean_abs_effect": 0.006114558113956273,
+        "mean_effect": 0.002846080246169085,
+        "label": "Prior builds in project",
+        "share": 0.07680715995436145
+      },
+      {
+        "feature": "time_since_last_failure_hours",
+        "mean_abs_effect": 0.005793222069141922,
+        "mean_effect": 0.00330437842471867,
+        "label": "Hours since last failure",
+        "share": 0.07277074251696325
+      },
+      {
+        "feature": "author_history_count",
+        "mean_abs_effect": 0.004224817063912938,
+        "mean_effect": 0.0008941099385615617,
+        "label": "Prior builds by author",
+        "share": 0.053069444096904575
+      },
+      {
+        "feature": "hour_of_day",
+        "mean_abs_effect": 0.003882600303489788,
+        "mean_effect": 3.317425954427751e-05,
+        "label": "Hour of day (UTC)",
+        "share": 0.048770736493342785
+      },
+      {
+        "feature": "consecutive_failures",
+        "mean_abs_effect": 0.0025161617491350086,
+        "mean_effect": -0.0014723616882058711,
+        "label": "Current failure streak",
+        "share": 0.03160641118051537
+      },
+      {
+        "feature": "lines_deleted",
+        "mean_abs_effect": 0.001451290202946584,
+        "mean_effect": -0.0006499126381971402,
+        "label": "Lines deleted",
+        "share": 0.018230177337507127
+      },
+      {
+        "feature": "lines_added",
+        "mean_abs_effect": 0.0012646683880834864,
+        "mean_effect": -0.00023825747682951315,
+        "label": "Lines added",
+        "share": 0.015885953712835615
+      },
+      {
+        "feature": "total_churn",
+        "mean_abs_effect": 0.0011331224149528567,
+        "mean_effect": -6.116386030790813e-05,
+        "label": "Total churn (lines)",
+        "share": 0.01423355751162279
+      },
+      {
+        "feature": "missingindicator_author_recent_failure_rate",
+        "mean_abs_effect": 0.0008936010121566163,
+        "mean_effect": 0.000141342511253135,
+        "label": "Author failure rate, last 10 (missing)",
+        "share": 0.01122484316886866
+      },
+      {
+        "feature": "day_of_week",
+        "mean_abs_effect": 0.0007827350425000445,
+        "mean_effect": -7.699931909517484e-05,
+        "label": "Day of week",
+        "share": 0.00983221591662752
+      },
+      {
+        "feature": "files_changed_total",
+        "mean_abs_effect": 0.0007374654937823117,
+        "mean_effect": 0.00015643832779192114,
+        "label": "Files changed",
+        "share": 0.009263568860761216
+      },
+      {
+        "feature": "missingindicator_author_historical_failure_rate",
+        "mean_abs_effect": 0.0007130816354065467,
+        "mean_effect": 6.738531309620628e-05,
+        "label": "Author failure rate (all history) (missing)",
+        "share": 0.00895727446046806
+      },
+      {
+        "feature": "missingindicator_time_since_last_failure_hours",
+        "mean_abs_effect": 3.2358340345054566e-05,
+        "mean_effect": -2.7442336070976765e-05,
+        "label": "Hours since last failure (missing)",
+        "share": 0.0004064647316160984
+      }
+    ]
+  }
+}

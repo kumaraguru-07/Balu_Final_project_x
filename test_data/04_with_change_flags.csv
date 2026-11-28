@@ -1,0 +1,4 @@
+files_changed_total,lines_added,lines_deleted,total_churn,day_of_week,hour_of_day,project_historical_failure_rate,recent_5_build_failure_rate,recent_10_build_failure_rate,consecutive_failures,time_since_last_failure_hours,author_historical_failure_rate,author_recent_failure_rate,history_build_count,author_history_count,dependency_file_changed,configuration_file_changed,ci_workflow_changed,docker_file_changed
+8,250,60,310,3,15,0.05,0.0,0.1,0,30.0,0.05,0.1,3000,300,1,0,0,0
+60,4000,2500,6500,4,17,0.06,0.2,0.1,0,20.0,0.06,0.1,2500,150,0,1,0,1
+12,400,90,490,0,11,0.15,0.6,0.4,2,1.5,0.12,0.2,1800,200,1,1,1,0
