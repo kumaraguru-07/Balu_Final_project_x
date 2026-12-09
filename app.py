@@ -16,8 +16,15 @@ ROOT = PROJECT_ROOT
 st.session_state.setdefault("prediction_history",[])
 st.session_state.setdefault("last_explanation",None)
 
-VIEWS = ["Overview","Connect to GitHub","Explore builds","What-if simulator","Predict from CSV","Threshold planner",
-         "Repository insights","Global drivers","Model results","CI outcome history","Session history"]
+# Kept deliberately short: these four are what a new person actually
+# needs to use the tool day-to-day. Everything else (tuning, raw model
+# metrics, logs) is real and still works, but it's for the person
+# maintaining the model, not for using it — so it lives one click away
+# under "Advanced", not in the main list.
+CORE_VIEWS = ["Overview","Connect to GitHub","What-if simulator"]
+ADVANCED_VIEWS = ["Predict from CSV","Explore builds","Threshold planner","Repository insights",
+    "Global drivers","Model results","CI outcome history","Session history"]
+VIEWS = CORE_VIEWS + ADVANCED_VIEWS
 ICONS = {"Overview":":material/space_dashboard:","Connect to GitHub":":material/link:",
     "Explore builds":":material/manage_search:",
     "What-if simulator":":material/tune:","Predict from CSV":":material/upload_file:",
@@ -25,9 +32,27 @@ ICONS = {"Overview":":material/space_dashboard:","Connect to GitHub":":material/
     "Global drivers":":material/insights:","Model results":":material/fact_check:",
     "CI outcome history":":material/history:","Session history":":material/list_alt:"}
 
+st.session_state.setdefault("view","Overview")
+
+def _set_view(source_key,other_key):
+    st.session_state.view = st.session_state[source_key]
+    # Clear the other nav control's remembered choice so it falls back to
+    # "nothing selected" next render, instead of silently re-showing a
+    # stale pick that would make the next click on it look like a no-op.
+    st.session_state.pop(other_key,None)
+
 with st.sidebar:
     st.html('<div class="fa-brand">Failure-aware CI</div><div class="fa-brand-sub">Build-risk prediction before the pipeline runs</div>')
-    view = st.radio("Navigate",VIEWS,key="view",format_func=lambda v:f"{ICONS[v]} {v}",label_visibility="collapsed")
+    core_index = CORE_VIEWS.index(st.session_state.view) if st.session_state.view in CORE_VIEWS else None
+    st.radio("Navigate",CORE_VIEWS,key="view_primary",index=core_index,
+        format_func=lambda v:f"{ICONS[v]} {v}",label_visibility="collapsed",
+        on_change=_set_view,args=("view_primary","view_advanced"))
+    with st.expander("Advanced (for the project maintainer)"):
+        adv_index = ADVANCED_VIEWS.index(st.session_state.view) if st.session_state.view in ADVANCED_VIEWS else None
+        st.selectbox("More views",ADVANCED_VIEWS,key="view_advanced",index=adv_index,
+            format_func=lambda v:f"{ICONS[v]} {v}",placeholder="Choose a view…",
+            on_change=_set_view,args=("view_advanced","view_primary"))
+    view = st.session_state.view
     st.html('<div class="fa-side-note">Local research dashboard on historical data. GitHub Actions integration is active in the project repository.<br><br><b>All mandatory CI checks remain required.</b></div>')
 
 @st.cache_resource(max_entries=2,show_spinner="Loading the verified prediction model…")

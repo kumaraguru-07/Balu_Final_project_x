@@ -23,6 +23,7 @@ class Issue:
     line: Optional[int]
     message: str
     fixable: bool = False
+    kind: Optional[str] = None  # how to fix it, used only by apply_fixes; None when not fixable
 
 
 def _cap(path, issues):
@@ -39,7 +40,7 @@ def _trailing_whitespace(path, content):
     for lineno, line in enumerate(content.splitlines(), start=1):
         stripped = line.rstrip(" \t")
         if stripped != line:
-            issues.append(Issue(path, lineno, "This line has extra spaces or tabs at the end.", True))
+            issues.append(Issue(path, lineno, "This line has extra spaces or tabs at the end.", True, kind="strip_trailing_ws"))
     return issues
 
 
@@ -98,9 +99,9 @@ def _scan_js(path, content):
     issues = _trailing_whitespace(path, content)
     for lineno, line in enumerate(content.splitlines(), start=1):
         if re.search(r"\bconsole\.log\s*\(", line):
-            issues.append(Issue(path, lineno, "Looks like a leftover debug print (console.log) — remove before shipping?", True))
+            issues.append(Issue(path, lineno, "Looks like a leftover debug print (console.log) — remove before shipping?", True, kind="remove_line"))
         if re.search(r"\bdebugger\s*;", line):
-            issues.append(Issue(path, lineno, "Looks like a leftover 'debugger;' statement — remove before shipping?", True))
+            issues.append(Issue(path, lineno, "Looks like a leftover 'debugger;' statement — remove before shipping?", True, kind="remove_line"))
     issues.extend(_bracket_balance(path, content))
     return _cap(path, issues)
 
@@ -172,3 +173,30 @@ def scan_files(files):
         if issues:
             results[path] = issues
     return results
+
+
+_WS_RE = re.compile(r"[ \t]+(\r?\n)$")
+
+
+def apply_fixes(content, issues):
+    """Apply only the given issues' fixes to `content` and return the new text.
+
+    Every issue passed in must have fixable=True and a 'kind' set by the
+    scanner (never guessed here) — callers should only pass issues the
+    person actually approved. Line numbers refer to the *original*
+    content; this never needs to be called twice on the same text.
+    """
+    lines = content.splitlines(keepends=True)
+    strip_lines = {i.line for i in issues if i.kind == "strip_trailing_ws" and i.line}
+    remove_lines = {i.line for i in issues if i.kind == "remove_line" and i.line}
+
+    for lineno in strip_lines:
+        idx = lineno - 1
+        if 0 <= idx < len(lines):
+            line = lines[idx]
+            stripped = _WS_RE.sub(r"\1", line)
+            if stripped == line:  # last line, no trailing newline
+                stripped = line.rstrip(" \t")
+            lines[idx] = stripped
+
+    return "".join(line for i, line in enumerate(lines, start=1) if i not in remove_lines)

@@ -1,0 +1,363 @@
+{
+  "status": "predicted",
+  "prediction_id": "7479bac97c33104fd97cb058adf88e8013dd2f9002b4a355644b8c65d10530a5",
+  "repository": "shriyachoksi/build-failure-predictor",
+  "commit_sha": "c782b25b65d8937c79c533531d66261d14335272",
+  "as_of": "2026-11-15T08:53:23.939186+00:00",
+  "run_id": null,
+  "run_attempt": 1,
+  "model_sha256": "b8a6c8fc27d67154a8b9d7e58990061ef9c62e8be081fd934d25a68b3c319330",
+  "prediction": {
+    "row_position": 0,
+    "model": "enhanced_random_forest",
+    "attribution_method": "interventional_tree_shap",
+    "failure_probability": 0.12788560113647382,
+    "risk_level": "MEDIUM",
+    "base_probability": 0.06771283953041535,
+    "reconstructed_probability": 0.1278856039541997,
+    "additivity_error": 2.8177258859507504e-09,
+    "missing_input_features": [
+      "project_historical_failure_rate",
+      "recent_5_build_failure_rate",
+      "recent_10_build_failure_rate",
+      "time_since_last_failure_hours",
+      "author_historical_failure_rate",
+      "author_recent_failure_rate"
+    ],
+    "input_quality_note": "Some inputs were replaced using training medians; interpret this estimate with that limitation.",
+    "top_increasing_signals": [
+      {
+        "feature": "author_history_count",
+        "kind": "feature",
+        "input_value": 0.0,
+        "value_used": 0.0,
+        "input_was_missing": false,
+        "contribution": 0.019789688602286616,
+        "contribution_percentage_points": 1.9789688602286617,
+        "direction": "increases"
+      },
+      {
+        "feature": "missingindicator_author_historical_failure_rate",
+        "kind": "missing_indicator",
+        "input_value": null,
+        "value_used": 1.0,
+        "input_was_missing": true,
+        "contribution": 0.01466650850786948,
+        "contribution_percentage_points": 1.466650850786948,
+        "direction": "increases"
+      },
+      {
+        "feature": "history_build_count",
+        "kind": "feature",
+        "input_value": 0.0,
+        "value_used": 0.0,
+        "input_was_missing": false,
+        "contribution": 0.011081023319527148,
+        "contribution_percentage_points": 1.1081023319527148,
+        "direction": "increases"
+      }
+    ],
+    "top_decreasing_signals": [
+      {
+        "feature": "project_historical_failure_rate",
+        "kind": "feature",
+        "input_value": null,
+        "value_used": 0.03567318618297577,
+        "input_was_missing": true,
+        "contribution": -0.011180579730104511,
+        "contribution_percentage_points": -1.1180579730104512,
+        "direction": "decreases"
+      },
+      {
+        "feature": "recent_10_build_failure_rate",
+        "kind": "feature",
+        "input_value": null,
+        "value_used": 0.0,
+        "input_was_missing": true,
+        "contribution": -0.0075412118231969315,
+        "contribution_percentage_points": -0.7541211823196932,
+        "direction": "decreases"
+      },
+      {
+        "feature": "time_since_last_failure_hours",
+        "kind": "feature",
+        "input_value": null,
+        "value_used": 13.11388874053955,
+        "input_was_missing": true,
+        "contribution": -0.004200015336227594,
+        "contribution_percentage_points": -0.4200015336227594,
+        "direction": "decreases"
+      }
+    ],
+    "all_contributions": [
+      {
+        "feature": "files_changed_total",
+        "kind": "feature",
+        "input_value": 22.0,
+        "value_used": 22.0,
+        "input_was_missing": false,
+        "contribution": 0.0025556988782386727,
+        "contribution_percentage_points": 0.25556988782386725,
+        "direction": "increases"
+      },
+      {
+        "feature": "lines_added",
+        "kind": "feature",
+        "input_value": 1622.0,
+        "value_used": 1622.0,
+        "input_was_missing": false,
+        "contribution": 0.004481092464058172,
+        "contribution_percentage_points": 0.4481092464058172,
+        "direction": "increases"
+      },
+      {
+        "feature": "lines_deleted",
+        "kind": "feature",
+        "input_value": 0.0,
+        "value_used": 0.0,
+        "input_was_missing": false,
+        "contribution": 0.0015001104153878587,
+        "contribution_percentage_points": 0.15001104153878586,
+        "direction": "increases"
+      },
+      {
+        "feature": "total_churn",
+        "kind": "feature",
+        "input_value": 1622.0,
+        "value_used": 1622.0,
+        "input_was_missing": false,
+        "contribution": 0.002376610950229967,
+        "contribution_percentage_points": 0.2376610950229967,
+        "direction": "increases"
+      },
+      {
+        "feature": "day_of_week",
+        "kind": "feature",
+        "input_value": 6.0,
+        "value_used": 6.0,
+        "input_was_missing": false,
+        "contribution": -0.0013896275492569288,
+        "contribution_percentage_points": -0.13896275492569288,
+        "direction": "decreases"
+      },
+      {
+        "feature": "hour_of_day",
+        "kind": "feature",
+        "input_value": 8.0,
+        "value_used": 8.0,
+        "input_was_missing": false,
+        "contribution": 0.0074069211834689955,
+        "contribution_percentage_points": 0.7406921183468995,
+        "direction": "increases"
+      },
+      {
+        "feature": "project_historical_failure_rate",
+        "kind": "feature",
+        "input_value": null,
+        "value_used": 0.03567318618297577,
+        "input_was_missing": true,
+        "contribution": -0.011180579730104511,
+        "contribution_percentage_points": -1.1180579730104512,
+        "direction": "decreases"
+      },
+      {
+        "feature": "recent_5_build_failure_rate",
+        "kind": "feature",
+        "input_value": null,
+        "value_used": 0.0,
+        "input_was_missing": true,
+        "contribution": -0.0028361991636710114,
+        "contribution_percentage_points": -0.28361991636710115,
+        "direction": "decreases"
+      },
+      {
+        "feature": "recent_10_build_failure_rate",
+        "kind": "feature",
+        "input_value": null,
+        "value_used": 0.0,
+        "input_was_missing": true,
+        "contribution": -0.0075412118231969315,
+        "contribution_percentage_points": -0.7541211823196932,
+        "direction": "decreases"
+      },
+      {
+        "feature": "consecutive_failures",
+        "kind": "feature",
+        "input_value": 0.0,
+        "value_used": 0.0,
+        "input_was_missing": false,
+        "contribution": -0.0016707321948135245,
+        "contribution_percentage_points": -0.16707321948135245,
+        "direction": "decreases"
+      },
+      {
+        "feature": "time_since_last_failure_hours",
+        "kind": "feature",
+        "input_value": null,
+        "value_used": 13.11388874053955,
+        "input_was_missing": true,
+        "contribution": -0.004200015336227594,
+        "contribution_percentage_points": -0.4200015336227594,
+        "direction": "decreases"
+      },
+      {
+        "feature": "author_historical_failure_rate",
+        "kind": "feature",
+        "input_value": null,
+        "value_used": 0.025806451216340065,
+        "input_was_missing": true,
+        "contribution": 0.0011176205766391689,
+        "contribution_percentage_points": 0.11176205766391689,
+        "direction": "increases"
+      },
+      {
+        "feature": "author_recent_failure_rate",
+        "kind": "feature",
+        "input_value": null,
+        "value_used": 0.0,
+        "input_was_missing": true,
+        "contribution": -0.0013644052956497887,
+        "contribution_percentage_points": -0.13644052956497887,
+        "direction": "decreases"
+      },
+      {
+        "feature": "history_build_count",
+        "kind": "feature",
+        "input_value": 0.0,
+        "value_used": 0.0,
+        "input_was_missing": false,
+        "contribution": 0.011081023319527148,
+        "contribution_percentage_points": 1.1081023319527148,
+        "direction": "increases"
+      },
+      {
+        "feature": "author_history_count",
+        "kind": "feature",
+        "input_value": 0.0,
+        "value_used": 0.0,
+        "input_was_missing": false,
+        "contribution": 0.019789688602286616,
+        "contribution_percentage_points": 1.9789688602286617,
+        "direction": "increases"
+      },
+      {
+        "feature": "missingindicator_project_historical_failure_rate",
+        "kind": "missing_indicator",
+        "input_value": null,
+        "value_used": 1.0,
+        "input_was_missing": true,
+        "contribution": 0.004410777524508375,
+        "contribution_percentage_points": 0.4410777524508375,
+        "direction": "increases"
+      },
+      {
+        "feature": "missingindicator_recent_5_build_failure_rate",
+        "kind": "missing_indicator",
+        "input_value": null,
+        "value_used": 1.0,
+        "input_was_missing": true,
+        "contribution": 0.008750825847141642,
+        "contribution_percentage_points": 0.8750825847141642,
+        "direction": "increases"
+      },
+      {
+        "feature": "missingindicator_recent_10_build_failure_rate",
+        "kind": "missing_indicator",
+        "input_value": null,
+        "value_used": 1.0,
+        "input_was_missing": true,
+        "contribution": 0.0022803293871731965,
+        "contribution_percentage_points": 0.22803293871731964,
+        "direction": "increases"
+      },
+      {
+        "feature": "missingindicator_time_since_last_failure_hours",
+        "kind": "missing_indicator",
+        "input_value": null,
+        "value_used": 1.0,
+        "input_was_missing": true,
+        "contribution": 0.0006019004551872342,
+        "contribution_percentage_points": 0.06019004551872342,
+        "direction": "increases"
+      },
+      {
+        "feature": "missingindicator_author_historical_failure_rate",
+        "kind": "missing_indicator",
+        "input_value": null,
+        "value_used": 1.0,
+        "input_was_missing": true,
+        "contribution": 0.01466650850786948,
+        "contribution_percentage_points": 1.466650850786948,
+        "direction": "increases"
+      },
+      {
+        "feature": "missingindicator_author_recent_failure_rate",
+        "kind": "missing_indicator",
+        "input_value": null,
+        "value_used": 1.0,
+        "input_was_missing": true,
+        "contribution": 0.009336427404988114,
+        "contribution_percentage_points": 0.9336427404988114,
+        "direction": "increases"
+      }
+    ],
+    "ci_recommendation": {
+      "risk_level": "MEDIUM",
+      "priority": [
+        "Run fast unit checks early.",
+        "Run the remaining required checks in the normal pipeline.",
+        "Run dependency resolution and compatibility checks early."
+      ],
+      "change_evidence": {
+        "dependency_file_changed": "changed",
+        "configuration_file_changed": "unchanged",
+        "ci_workflow_changed": "unchanged",
+        "docker_file_changed": "unchanged"
+      },
+      "mandatory_checks_required": true,
+      "skip_tests": false,
+      "merge_permission": "Prediction does not authorize merging; required checks must pass."
+    },
+    "interpretation": "Contributions describe this model score relative to the training background; they are not proven failure causes."
+  },
+  "feature_coverage": {
+    "history_rows": 0,
+    "history_pages": 1,
+    "history_may_be_truncated": false,
+    "history_is_bounded_window": true,
+    "changed_paths_complete": true,
+    "changed_paths_count": 22,
+    "author_identity_available": true,
+    "notes": [
+      "History features describe only the retrieved completed-run window, not lifetime repository history.",
+      "updated_at is used conservatively for outcome availability.",
+      "No current build outcome or duration is used.",
+      "The model was evaluated on historical data, not validated for this live repository."
+    ]
+  },
+  "features": {
+    "files_changed_total": 22,
+    "lines_added": 1622,
+    "lines_deleted": 0,
+    "total_churn": 1622,
+    "day_of_week": 6,
+    "hour_of_day": 8,
+    "project_historical_failure_rate": null,
+    "recent_5_build_failure_rate": null,
+    "recent_10_build_failure_rate": null,
+    "consecutive_failures": 0,
+    "time_since_last_failure_hours": null,
+    "author_historical_failure_rate": null,
+    "author_recent_failure_rate": null,
+    "touched_files_failure_rate": null,
+    "dependency_file_changed": 1,
+    "configuration_file_changed": 0,
+    "ci_workflow_changed": 0,
+    "docker_file_changed": 0,
+    "directories_changed": 4,
+    "history_build_count": 0,
+    "author_history_count": 0,
+    "file_history_available": 1
+  },
+  "target_outcome": "Required tests job of this Quality workflow run; not the advisory prediction job"
+}

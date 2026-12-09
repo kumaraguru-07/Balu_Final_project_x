@@ -1,16 +1,15 @@
-# Core MVP dependencies. Pin only after the target dataset has been inspected.
-pandas>=2.2,<3
-numpy>=1.26,<3
-scikit-learn>=1.5,<2
-pyarrow>=19,<26
-joblib>=1.4,<2
-PyYAML>=6,<7
-
-# Training/dashboard phase
-xgboost>=2.1,<4
-shap>=0.46,<1
-streamlit>=1.57,<2
-
-# Development
-pytest>=8,<9
-
+# Direct package versions used for final local verification on Python 3.13.
+# This is a tested dependency snapshot, not a fully transitive lock.
+numpy==2.3.2
+pandas==2.3.2
+scikit-learn==1.7.2
+scipy==1.16.1
+xgboost==3.4.1
+joblib==1.5.2
+pyarrow==25.0.1
+shap==0.54.1
+slicer==0.0.8
+streamlit==1.63.0
+altair==6.2.2
+pytest==8.4.2
+PyYAML==6.0.3
