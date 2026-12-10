@@ -90,7 +90,7 @@ def _scan_python(path, content):
 
     for name, lineno in sorted(imported.items(), key=lambda kv: kv[1]):
         if name not in used and name != "_":
-            issues.append(Issue(path, lineno, f"'{name}' is imported but never used in this file.", False))
+            issues.append(Issue(path, lineno, f"'{name}' is imported but never used in this file.", True, kind="remove_line"))
 
     return _cap(path, issues)
 
