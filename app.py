@@ -348,10 +348,12 @@ elif view=="What-if simulator":
     ui.header("Interactive","What-if simulator","Change a commit's size, timing and history and watch the risk respond. Starts from the training medians the model uses for missing values.")
     defaults = insights.what_if_defaults(service)
     derived = "total_churn" if {"total_churn","lines_added","lines_deleted"}<=set(MODEL_FEATURES) else None
+    SLIDER_COUNTS = {"files_changed_total","lines_added","lines_deleted"}
     def to_widget(f,v):
         kind = insights.feature_kind(f)
         if kind=="rate": return int(round(100*min(max(v,0),1)))
         if kind in ("hour","day"): return int(round(v))
+        if f in SLIDER_COUNTS: return int(round(max(v,0)))
         return float(max(v,0))
     def from_widget(f,v):
         return v/100 if insights.feature_kind(f)=="rate" else float(v)
@@ -393,7 +395,17 @@ elif view=="What-if simulator":
                     elif kind=="day":
                         col.select_slider(insights.label(f),options=list(range(7)),format_func=lambda d:insights.DAY_NAMES[d],key=key)
                     else:
-                        col.number_input(insights.label(f),min_value=0.0,step=1.0,format="%.1f" if "hours" in f else "%.0f",key=key)
+                        # Use sliders for commit-size features to make large changes easy;
+                        # keep number_input for history/count features that need precision.
+                        if f in ("files_changed_total","lines_added","lines_deleted"):
+                            top = int(max(float(np.nanquantile(features[f].dropna(),.99)),50))
+                            col.slider(insights.label(f),0,top*2,key=key)
+                        elif "hours" in f:
+                            col.number_input(insights.label(f),min_value=0.0,step=1.0,format="%.1f",key=key)
+                        elif f in ("history_build_count","author_history_count"):
+                            col.number_input(insights.label(f),min_value=0.0,step=50.0,format="%.0f",key=key)
+                        else:
+                            col.number_input(insights.label(f),min_value=0.0,step=1.0,format="%.0f",key=key)
     scenario = {f:from_widget(f,st.session_state["wi_"+f]) for f in MODEL_FEATURES if f!=derived}
     if derived:
         scenario[derived] = scenario["lines_added"]+scenario["lines_deleted"]
@@ -402,8 +414,8 @@ elif view=="What-if simulator":
     typical = service.predict(pd.DataFrame([defaults])[MODEL_FEATURES]).iloc[0]
     with out:
         with st.container(border=True):
-            st.metric("Scenario failure probability",f"{pred.failure_probability:.1%}",
-                delta=f"{100*(pred.failure_probability-typical.failure_probability):+.1f} pts vs typical build",delta_color="inverse")
+            st.metric("Scenario failure probability",f"{pred.failure_probability:.2%}",
+                delta=f"{100*(pred.failure_probability-typical.failure_probability):+.2f} pp vs typical",delta_color="inverse")
             st.html(ui.badge(pred.risk_level))
             ui.risk_meter(pred.failure_probability,THRESHOLDS)
             if derived:
@@ -426,7 +438,7 @@ elif view=="What-if simulator":
             curve = pd.DataFrame({"value":grid,"probability":service.predict(sweep[MODEL_FEATURES]).failure_probability})
             line = alt.Chart(curve).mark_line(color=ui.FOREST,strokeWidth=2.5,interpolate="step-after" if kind!="rate" else "linear").encode(
                 x=alt.X("value:Q",title=insights.label(target)),y=alt.Y("probability:Q",axis=alt.Axis(format="%"),title="Failure probability"),
-                tooltip=[alt.Tooltip("value:Q",format=",.2f"),alt.Tooltip("probability:Q",format=".1%")])
+                tooltip=[alt.Tooltip("value:Q",format=",.2f"),alt.Tooltip("probability:Q",format=".2%")])
             cuts = alt.Chart(pd.DataFrame({"y":[THRESHOLDS["low_upper"],THRESHOLDS["medium_upper"]],"band":["MEDIUM starts","HIGH starts"]})).mark_rule(
                 strokeDash=[4,4],color=ui.INK_60).encode(y="y:Q",tooltip=["band"])
             now = alt.Chart(pd.DataFrame({"value":[scenario[target]],"probability":[pred.failure_probability]})).mark_point(
